@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Affichage client</title>
+
+  <!-- CSS admin existant -->
+  <link rel="stylesheet" href="css/admin.css">
+
+  <style>
+    .supplier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .supplier-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .supplier-item label {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <h1>Affichage client</h1>
+    <div class="topbar-right">
+      <button onclick="window.location.href='admin.html'">← Retour admin</button>
+    </div>
+  </header>
+
+  <!-- CONTENU -->
+  <section class="panel">
+    <h2>Fournisseurs visibles sur le site client</h2>
+    <p class="hint">
+      Décochez un fournisseur pour le masquer immédiatement côté client.
+    </p>
+
+    <div id="suppliers" class="supplier-list">
+      <!-- généré par JS -->
+    </div>
+  </section>
+
+  <script type="module" src="js/display.js"></script>
+</body>
+</html>

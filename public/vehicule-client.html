@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Véhicule</title>
+  <link rel="stylesheet" href="css/vehicule.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a id="backLink" class="back" href="client.html">← Retour</a>
+
+  <div class="titleWrap">
+    <h1 id="title">Véhicule</h1>
+    <div id="subtitle" class="subtitle"></div>
+
+    <!-- ✅ AJOUT : Référence (affichée par vehicule-client.js) -->
+    <div id="refLine" class="refLine"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>Photos</h2>
+    <div class="gallery">
+      <button id="prevBtn" class="navBtn">‹</button>
+      <img id="mainPhoto" class="mainPhoto" alt="">
+      <button id="nextBtn" class="navBtn">›</button>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Résumé</h2>
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <button id="copyLinkBtn" class="copy-link-btn" aria-label="Copier le lien">
+  <span class="icon">🔗 Copier le lien de véhicule</span>
+  <span class="label">Lien copié</span>
+  </button>
+
+
+
+
+
+  <section class="card">
+    <h2>Détails</h2>
+    <div id="details" class="details"></div>
+  </section>
+
+  <section class="card">
+    <h2>Équipements</h2>
+    <div class="cols">
+      <div>
+        <h3>Série</h3>
+        <ul id="eqSerie"></ul>
+      </div>
+      <div>
+        <h3>Options</h3>
+        <ul id="eqOptions"></ul>
+      </div>
+      <div>
+        <h3>Absents</h3>
+        <ul id="eqAbsents"></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="js/vehicule-client.js"></script>
+</body>
+</html>

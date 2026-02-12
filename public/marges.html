@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marges par type</title>
+  <link rel="stylesheet" href="css/marges.css">
+  <style>
+    /* ✅ layout simple : 2 blocs dans la table */
+    td.cell { vertical-align: top; width: 45%; }
+    .box { padding: 0; }
+    .mblock { border: 1px solid #eee; border-radius: 12px; padding: 10px; background: #fff; }
+    .mlabel { font-weight: 700; font-size: 12px; opacity: .8; margin-bottom: 8px; }
+    .mrow { display: grid; grid-template-columns: 90px 110px 1fr; gap: 8px; align-items: center; }
+    .mrow select, .mrow input { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid #ddd; }
+    .preview { font-weight: 700; }
+    .mactions { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back" href="admin.html">← Retour admin</a>
+  <h1>Marges par carrosserie</h1>
+  <div class="right">
+    <button id="reloadBtn">Recharger</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Rechercher une carrosserie (SUV, Berline…)" />
+    <button id="saveAllBtn">Enregistrer tout</button>
+  </div>
+
+  <div id="status" class="status">Chargement…</div>
+
+  <div class="tableWrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Carrosserie</th>
+          <th>Marges Occasion</th>
+          <th>Marges 0 km (Neuf)</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+</main>
+
+<script type="module" src="js/marges.js"></script>
+</body>
+</html>

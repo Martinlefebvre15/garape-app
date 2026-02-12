@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Garage App - Admin Flux Fournisseurs</title>
+</head>
+<body>
+  <h1>Garage App - Admin Flux Fournisseurs</h1>
+
+  <!-- SECTION IMEXSO -->
+  <section>
+    <h2>IMEXSO</h2>
+    <button id="btn-import-imexso">Importer le dernier CSV IMEXSO dans Firebase Storage</button>
+    <p id="import-status"></p>
+
+    <button id="btn-list-imexso">Lister les fichiers IMEXSO</button>
+    <ul id="imexso-files-list"></ul>
+  </section>
+
+  <hr />
+
+  <!-- SECTION ATB AUTO -->
+  <section>
+    <h2>ATB Auto</h2>
+    <button id="btn-import-atb">Importer le flux ATB dans Firebase Storage</button>
+    <p id="import-atb-status"></p>
+
+    <button id="btn-list-atb">Lister les fichiers ATB</button>
+    <ul id="atb-files-list"></ul>
+  </section>
+
+  <hr />
+
+  <!-- SECTION MC AUTOMOBILES -->
+  <section>
+    <h2>MC Automobiles</h2>
+    <button id="btn-import-mc">Importer le flux MC dans Firebase Storage</button>
+    <p id="import-mc-status"></p>
+
+    <button id="btn-list-mc">Lister les fichiers MC</button>
+    <ul id="mc-files-list"></ul>
+  </section>
+
+  <!-- On charge notre script admin en module -->
+  <script type="module" src="garage-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catalogue - Véhicules</title>
+
+  <!-- 🔒 RESET TOTAL POUR IFRAME -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/admin.css">
+
+  <!-- Styles spécifiques page -->
+  <style>
+    /* multi-select plus lisible */
+    select[multiple]{
+      min-height: 120px;
+    }
+
+    .hint{
+      font-size: 12px;
+      opacity: .7;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <h1>Catalogue véhicules</h1>
+    <div class="topbar-right"></div>
+  </header>
+
+  <!-- FILTRES -->
+<section class="panel">
+
+  <!-- 🔎 Recherche / Référence / Tri / Reset -->
+  <div class="row">
+    <div class="field grow">
+      <label>Recherche</label>
+      <input
+        id="q"
+        type="search"
+        placeholder="marque, modèle, finition..."
+      />
+    </div>
+
+    <!-- 🆕 FILTRE RÉFÉRENCE -->
+    <div class="field">
+      <label>Référence</label>
+      <input
+        id="ref"
+        type="search"
+        placeholder="Ex : 2170005"
+      />
+    </div>
+
+    <div class="field">
+      <label>Trier</label>
+      <select id="sort">
+        <option value="newest">Nouveaux arrivages</option>
+        <option value="price_asc">Prix ↑</option>
+        <option value="price_desc">Prix ↓</option>
+        <option value="km_asc">Km ↑</option>
+        <option value="km_desc">Km ↓</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>&nbsp;</label>
+      <button id="resetBtn" class="secondary">
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </div>
+
+  <!-- 🚗 Filtres principaux -->
+  <div class="row">
+    <div class="field">
+      <label>Marque</label>
+      <select id="marque" multiple></select>
+    </div>
+
+    <div class="field">
+      <label>Modèle</label>
+      <select id="modele" multiple></select>
+    </div>
+
+    <div class="field">
+      <label>Énergie</label>
+      <select id="energie" multiple></select>
+    </div>
+
+    <div class="field">
+      <label>Boîte</label>
+      <select id="boite">
+        <option value="">Toutes</option>
+        <option value="manuelle">Manuelle</option>
+        <option value="automatique">Automatique</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Carrosserie</label>
+      <select id="carrosserie" multiple></select>
+    </div>
+  </div>
+
+  <!-- 💰 Filtres numériques -->
+  <div class="row">
+    <div class="field">
+      <label>Prix min</label>
+      <input id="priceMin" type="number" placeholder="0" />
+    </div>
+
+    <div class="field">
+      <label>Prix max</label>
+      <input id="priceMax" type="number" placeholder="99999" />
+    </div>
+
+    <div class="field">
+      <label>Km max</label>
+      <input id="kmMax" type="number" placeholder="200000" />
+    </div>
+
+    <div class="field">
+      <label>Année min</label>
+      <input id="yearMin" type="number" placeholder="2015" />
+    </div>
+
+    <div class="field">
+      <label>Année max</label>
+      <input id="yearMax" type="number" placeholder="2025" />
+    </div>
+
+    <div class="field grow info">
+      <label></label>
+      <div id="statusText" class="statusText"></div>
+      <div id="countText" class="countText"></div>
+    </div>
+  </div>
+
+</section>
+
+
+  <!-- CARTES -->
+  <div id="cards" class="grid"></div>
+
+  <!-- PAGINATION -->
+  <div class="pagerWrap">
+    <div id="pager" class="pager"></div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL -->
+  <script type="module" src="js/client.js"></script>
+
+  <!-- 🎯 MODE IFRAME / EMBED -->
+  <script>
+    if (new URLSearchParams(window.location.search).get("embed") === "1") {
+      document.documentElement.style.margin = "0";
+      document.documentElement.style.padding = "0";
+      document.body.style.margin = "0";
+      document.body.style.padding = "0";
+
+      document.querySelectorAll(
+        "header.topbar, section.panel, .grid, .pagerWrap"
+      ).forEach(el => {
+        el.style.margin = "0";
+        el.style.borderRadius = "0";
+      });
+    }
+  </script>
+
+</body>
+</html>

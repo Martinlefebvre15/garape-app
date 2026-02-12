@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Garage Admin - Login</title>
+  <style>
+    body{font-family:Arial;padding:30px;max-width:420px;margin:auto}
+    input{width:100%;padding:12px;margin:6px 0}
+    button{padding:12px;width:100%;margin-top:8px;cursor:pointer}
+    #error{color:#c00;margin-top:10px}
+    .muted{color:#666;font-size:14px;margin-top:10px}
+  </style>
+</head>
+<body>
+
+  <h2>Connexion Admin</h2>
+
+  <input type="email" id="email" placeholder="Email admin" autocomplete="email"/>
+  <input type="password" id="password" placeholder="Mot de passe" autocomplete="current-password"/>
+
+  <button id="loginBtn">Connexion</button>
+  <button id="resetBtn" type="button">Mot de passe oublié</button>
+
+  <p id="error"></p>
+  <p class="muted">Accès réservé. Connexion via Firebase Auth.</p>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

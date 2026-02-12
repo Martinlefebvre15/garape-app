@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Garage Admin - Véhicules</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Garage Admin</h1>
+    <div class="topbar-right">
+      <button onclick="window.location.href='display.html'">Affichage client</button>
+      <button onclick="window.location.href='marges.html'">Marges</button>
+      <button id="refreshBtn">Rafraîchir</button>
+      <button id="logoutBtn">Déconnexion</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="row">
+      <div class="field grow">
+        <label>Recherche</label>
+        <input id="q" type="search" placeholder="marque, modèle, finition, immat, référence, VIN..." />
+      </div>
+
+      <div class="field">
+        <label>Trier</label>
+        <select id="sort">
+          <option value="newest">Nouveaux arrivages</option>
+          <option value="price_asc">Prix ↑</option>
+          <option value="price_desc">Prix ↓</option>
+          <option value="km_asc">Km ↑</option>
+          <option value="km_desc">Km ↓</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>&nbsp;</label>
+        <button id="resetBtn" class="secondary">Reset filtres</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Source</label>
+        <select id="source"></select>
+      </div>
+
+      <div class="field">
+        <label>Marque</label>
+        <select id="marque"></select>
+      </div>
+
+      <div class="field">
+        <label>Modèle</label>
+        <select id="modele"></select>
+      </div>
+
+      <div class="field">
+        <label>Énergie</label>
+        <select id="energie"></select>
+      </div>
+
+      <div class="field">
+        <label>Boîte</label>
+        <select id="boite"></select>
+      </div>
+
+      <div class="field">
+        <label>Carrosserie</label>
+        <select id="carrosserie"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Prix min</label>
+        <input id="priceMin" type="number" inputmode="numeric" placeholder="0" />
+      </div>
+      <div class="field">
+        <label>Prix max</label>
+        <input id="priceMax" type="number" inputmode="numeric" placeholder="99999" />
+      </div>
+      <div class="field">
+        <label>Km max</label>
+        <input id="kmMax" type="number" inputmode="numeric" placeholder="200000" />
+      </div>
+      <div class="field">
+        <label>Année min</label>
+        <input id="yearMin" type="number" inputmode="numeric" placeholder="2015" />
+      </div>
+      <div class="field">
+        <label>Année max</label>
+        <input id="yearMax" type="number" inputmode="numeric" placeholder="2025" />
+      </div>
+
+      <div class="field grow info">
+        <label>Statut</label>
+        <div id="statusText" class="statusText">Chargement…</div>
+        <div id="countText" class="countText"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cards" class="grid"></div>
+
+  <!-- ✅ Pagination -->
+  <div class="pagerWrap">
+    <div id="pager" class="pager"></div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

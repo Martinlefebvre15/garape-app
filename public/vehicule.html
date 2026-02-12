@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fiche véhicule</title>
+  <link rel="stylesheet" href="css/vehicule.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a id="backLink" class="back" href="admin.html">← Retour</a>
+    <div class="titleWrap">
+      <h1 id="title">Véhicule</h1>
+      <div id="subtitle" class="subtitle"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- PHOTOS -->
+    <section class="card">
+      <h2>Photos</h2>
+      <div class="gallery">
+        <button id="prevBtn" class="navBtn">‹</button>
+        <img id="mainPhoto" class="mainPhoto" alt="">
+        <button id="nextBtn" class="navBtn">›</button>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </section>
+
+    <!-- RÉSUMÉ -->
+    <section class="card">
+      <h2>Résumé</h2>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <!-- DÉTAILS -->
+    <section class="card">
+      <h2>Détails</h2>
+      <div id="details" class="details"></div>
+    </section>
+
+    <!-- ÉQUIPEMENTS -->
+    <section class="card">
+      <h2>Équipements</h2>
+      <div class="cols">
+        <div>
+          <h3>Série</h3>
+          <ul id="eqSerie"></ul>
+        </div>
+        <div>
+          <h3>Options</h3>
+          <ul id="eqOptions"></ul>
+        </div>
+        <div>
+          <h3>Absents</h3>
+          <ul id="eqAbsents"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🆕 MARGE SPÉCIFIQUE VÉHICULE -->
+    <section class="card">
+      <h2>Marge spécifique au véhicule</h2>
+
+      <div class="margeBox">
+
+        <div class="field">
+          <label for="margeManuelleValeur">Valeur de la marge</label>
+          <input
+            type="number"
+            id="margeManuelleValeur"
+            placeholder="Ex : 2100"
+          />
+        </div>
+
+        <div class="field">
+          <label for="margeManuelleType">Type de marge</label>
+          <select id="margeManuelleType">
+            <option value="fixe">€ fixe</option>
+            <option value="percent">%</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="saveMargeManuelle">Enregistrer</button>
+          <button id="removeMargeManuelle" class="secondary">
+            Supprimer la marge spécifique
+          </button>
+        </div>
+
+        <p class="hint">
+          ⚠️ Si une marge spécifique est définie ici, elle remplace la marge
+          globale du type de véhicule (aucun cumul possible).
+        </p>
+
+        <div id="margeStatus" class="margeStatus"></div>
+
+      </div>
+    </section>
+
+    <!-- DONNÉES BRUTES -->
+    <section class="card">
+      <div class="rowBetween">
+        <h2>Données brutes</h2>
+        <button id="toggleRaw" class="secondary">Afficher</button>
+      </div>
+      <pre id="raw" class="raw" style="display:none;"></pre>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/vehicule.js"></script>
+</body>
+</html>
