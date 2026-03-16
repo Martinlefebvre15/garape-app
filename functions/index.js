@@ -525,7 +525,12 @@ function normalizeAutogestionVehicle(node) {
   v.puissance_fiscale = str(node?.siv?.administrative_power_P6);
   v.nb_places = str(node?.siv?.seats_S1 || node.seats);
   v.emission_co2 = str(node.co2);
-  v.date_mec = str(node.first_registration_tms);
+  // Pour Auto-Gestion, certains véhicules n'ont que l'année (`year`)
+  // On la remonte dans `date_mec` et `millesime` pour qu'elle soit exploitable côté client.
+  const agYear = str(node.year);
+  const firstReg = str(node.first_registration_tms);
+  v.date_mec = firstReg || agYear;
+  v.millesime = agYear || v.millesime;
   v.prix = toInt(node?.ad?.price);
 
   v.photos = arr(node.photos).map(str).filter(Boolean);
@@ -740,7 +745,8 @@ const SCHEDULE = { schedule: "every 3 hours", timeZone: "Europe/Paris" };
 // 1) IMEXSO import
 // =======================
 exports.cronImportImexso = onSchedule(SCHEDULE, async () => {
-  const url = "https://app-garage.lovestoblog.com/imexso_latest.php";
+  // Ajout de ?i=1 pour récupérer l'ensemble du stock IMEXSO
+  const url = "https://app-garage.lovestoblog.com/imexso_latest.php?i=1";
   logger.info("[IMEXSO] Start", { url, outPath: PATH_IMEXSO });
 
   const csv = await fetchTextOrThrow(url, "IMEXSO");
@@ -882,7 +888,12 @@ exports.onLatestUpdated = onObjectFinalized({ bucket: BUCKET_NAME }, async (even
 // -----------------------
 // Test manuel : imports + merge
 // -----------------------
-exports.runImportsNow = onRequest({ region: "europe-west1" }, async (req, res) => {
+exports.runImportsNow = onRequest(
+  {
+    region: "europe-west1",
+    timeoutSeconds: 540, // imports + merge peuvent être longs
+  },
+  async (req, res) => {
   try {
     logger.info("[TEST] Lancement manuel des imports + merge");
 

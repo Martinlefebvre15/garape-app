@@ -4,3 +4,5 @@ FTP infinityfree :
 if0_40648086
 ReWpaHDzfsH3L
 
+ftpupload.net
+port 21
